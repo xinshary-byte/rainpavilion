@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>雨亭 · 我的人生小屋 — 人生经营 Dashboard</title>
 <meta name="description" content="雨亭人生经营小屋：框架是统一的，里面装的是你自己的人生。学业、财富、人际、日常，一格一格慢慢经营，攒下属于自己的人生经验值。数据只存在你自己的浏览器里。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,111 +13,54 @@
 </head>
 <body>
 
-<!-- ============ Header ============ -->
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="雨亭 — 人生小屋首页">
-      <span class="brand-en">Rain Pavilion</span>
-      <span class="brand-zh" lang="zh">雨亭</span>
-    </a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="#boards">人生板块</a>
-      <a href="#cottage">治愈小屋</a>
-      <a href="notes.html">品牌笔记</a>
+<!-- ============ 游戏主界面：一屏装完，页面不滚动 ============ -->
+<div class="game">
+
+  <!-- 顶部状态栏 -->
+  <header class="statusbar">
+    <div class="sb-brand">
+      <span class="sb-brand-zh" lang="zh">雨亭</span>
+      <span class="sb-brand-en">Rain Pavilion</span>
+    </div>
+    <div class="sb-level" id="statusLevel"></div>
+    <div class="sb-xp">
+      <div class="sb-xp-line">
+        <span id="statusXpText"></span>
+        <span class="sb-next" id="statusNext"></span>
+      </div>
+      <div class="xp-bar"><div class="xp-bar-fill" id="statusXpFill"></div></div>
+    </div>
+    <nav class="sb-actions" aria-label="小屋功能">
+      <button type="button" class="sb-btn" data-action="open-weekly">本周小结</button>
+      <button type="button" class="sb-btn" data-action="open-cottage">小屋</button>
+      <a class="sb-btn sb-link" href="notes.html">品牌笔记</a>
     </nav>
-    <p class="header-loc">我的人生小屋</p>
+  </header>
+
+  <!-- 今日小目标：主画面上一行，直接勾选 -->
+  <section class="daily-row" id="dailyRow" aria-label="今日小目标"></section>
+
+  <!-- 主区域：左场景 / 右格子（手机竖屏时上下排） -->
+  <main class="game-main">
+    <section class="scene" id="sceneBox" aria-label="雨亭小景"></section>
+    <section class="grid-area" aria-label="我的人生板块">
+      <div class="grid-head">
+        <h2>我的人生板块</h2>
+        <button type="button" class="btn btn-small btn-primary" data-action="new-board">＋ 新建板块</button>
+      </div>
+      <div class="tiles" id="tilesGrid"></div>
+    </section>
+  </main>
+
+</div>
+
+<!-- ============ 弹层：板块详情 / 新建编辑 / 小屋 / 本周小结 ============ -->
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <button type="button" class="sheet-close" data-action="close-panel" aria-label="关闭">×</button>
+    <div class="sheet-body" id="sheetBody"></div>
   </div>
-</header>
-
-<main class="wrap dash">
-
-  <!-- ============ Intro ============ -->
-  <section class="dash-hero">
-    <p class="kicker">Rain Pavilion · Life Dashboard</p>
-    <h1>慢慢经营，<em>自己的人生。</em></h1>
-    <p class="standfirst">
-      这里的框架对每个人都一样：经验值、板块、三层目标、一只小猫。
-      但你填进去的目标、走过的路、记下的日子，只属于你自己，
-      所以你打开的 dashboard，永远和别人不一样。
-    </p>
-    <p class="hero-note">不用注册，没有服务器。你写下的一切，只保存在这台设备的浏览器里。</p>
-  </section>
-
-  <!-- ============ XP card (rendered by JS) ============ -->
-  <section class="xp-card" id="xpCard" aria-label="人生经验值"></section>
-
-  <!-- ============ Boards ============ -->
-  <div class="boards-head" id="boards">
-    <div>
-      <h2>我的人生板块</h2>
-      <p class="boards-sub">人生能涉及到的，都可以放进来：学业、财富、人际、形象、日常……板块由你自己建，名字由你自己起。</p>
-    </div>
-    <button type="button" class="btn btn-primary" id="newBoardBtn" data-action="new-board">＋ 新建板块</button>
-  </div>
-
-  <div id="boardFormWrap"></div>
-
-  <section class="boards-grid" id="boardsGrid" aria-label="人生板块列表"></section>
-
-  <!-- ============ Cottage ============ -->
-  <div class="boards-head" id="cottage">
-    <div>
-      <h2>治愈小屋</h2>
-      <p class="boards-sub">目标放远一点，日子过近一点。这里是每天回来坐一坐的地方。</p>
-    </div>
-  </div>
-
-  <section class="cottage-grid">
-
-    <div class="card cottage-card">
-      <h3 class="card-title">三层目标</h3>
-      <p class="card-hint">不用一次想清楚，写下来，慢慢靠近。</p>
-      <div id="goalsWrap"></div>
-    </div>
-
-    <div class="card cottage-card">
-      <h3 class="card-title">今日小目标</h3>
-      <p class="card-hint">今天只做这一件小事就好。完成它，经验值 +10。</p>
-      <div id="dailyGoalWrap"></div>
-    </div>
-
-    <div class="card cottage-card">
-      <h3 class="card-title">安慰话</h3>
-      <p class="card-hint">把想听的话先存给自己，累的时候随机翻一句出来。</p>
-      <div id="comfortWrap"></div>
-    </div>
-
-    <div class="card cottage-card">
-      <h3 class="card-title">每日留话</h3>
-      <p class="card-hint">每天给自己留一句话。留了，经验值 +5。</p>
-      <div id="notesWrap"></div>
-    </div>
-
-  </section>
-
-</main>
-
-<!-- ============ Footer ============ -->
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <p class="brand brand--footer"><span class="brand-en">Rain Pavilion</span> <span class="brand-zh" lang="zh">雨亭</span></p>
-      <p class="footer-legal">Rain Pavilion LLC · Wyoming, USA<br>rainpavilion.com</p>
-    </div>
-    <nav class="footer-links" aria-label="Footer">
-      <p class="footer-label">小屋之外</p>
-      <ul>
-        <li><a href="notes.html">品牌笔记：中国消费市场观察</a></li>
-      </ul>
-      <p class="footer-fine">
-        这个页面没有账号、没有服务器、没有任何追踪。
-        你的目标、记录和留话都保存在当前浏览器的本地存储（localStorage）里，
-        换设备或清掉浏览器数据就找不回来了，重要的日子记得另外记一份。
-      </p>
-    </nav>
-    <p class="footer-copy">&copy; <span id="year">2026</span> Rain Pavilion LLC.</p>
-  </div>
-</footer>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
