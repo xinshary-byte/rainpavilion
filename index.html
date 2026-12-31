@@ -9,9 +9,12 @@
 <title>雨亭 Rain Pavilion · 我的小院</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232b6057'/%3E%3Ctext x='32' y='48' text-anchor='middle' fill='%23ffe5a3' font-size='46'%3E%E9%9B%A8%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/garden.css">
-<script defer src="assets/garden-data.js"></script>
-<script defer src="assets/garden-core.js"></script>
-<script defer src="assets/garden.js"></script>
+<link rel="stylesheet" href="assets/wealth.css?v=3">
+<script defer src="assets/garden-data.js?v=3"></script>
+<script defer src="assets/garden-core.js?v=3"></script>
+<script defer src="assets/amount-reader.js?v=3"></script>
+<script defer src="assets/wealth.js?v=3"></script>
+<script defer src="assets/garden.js?v=3"></script>
 </head>
 <body>
 <main id="game">
@@ -23,6 +26,7 @@
     <button type="button" class="pet" data-do="pet" aria-label="摸摸小猫"></button><div id="hello"></div>
    </div>
    <div id="wish"></div>
+   <button class="friend-gate" type="button" data-do="courtyard" aria-label="好友串门"><i class="art" aria-hidden="true" style="background-position:33.3333% 66.6667%"></i><span>串门</span></button>
    <button type="button" id="replay" data-do="play" hidden>播放小院动画</button>
  </section>
  <section id="areas" class="areas" aria-label="人生领域"></section>

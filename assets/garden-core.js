@@ -127,7 +127,16 @@ function checkData(d){
   for(const a of d.areas){
     fresh(a.id);check(date(a.born)&&str(a.name)&&Number.isInteger(a.icon)&&a.icon>=0&&a.icon<GARDEN.length&&Array.isArray(a.lines));
     check(Number.isInteger(a.tpl)&&a.tpl>=-1&&a.tpl<GARDEN.length);
+    if(a.cash!==undefined){
+      check(record(a.cash)&&['CNY','USD','HKD'].includes(a.cash.unit)&&Array.isArray(a.cash.items));
+      const ids=new Set(a.lines.map(l=>l.id));
+      for(const e of a.cash.items){
+        fresh(e.id);check(date(e.on)&&Number.isSafeInteger(e.cents)&&Math.abs(e.cents)<1e14);
+        check((e.kind==='worth'&&e.line===''&&!e.add)||(e.kind==='pay'&&e.cents>0&&ids.has(e.line)&&typeof e.add==='boolean'));
+      }
+    }
     for(const l of a.lines){
+      check(l.wallet===undefined||['stock','job','side','other'].includes(l.wallet));
       fresh(l.id);check(str(l.name)&&date(l.born)&&str(l.mode)&&Object.hasOwn(MODES,l.mode)&&str(l.unit)&&str(l.curveName)&&str(l.hint)&&record(l.steps));
       check(Number.isInteger(l.remind)&&l.remind>=0&&l.remind<=3650&&number(l.target)&&number(l.current));
       check(Array.isArray(l.goals)&&l.goals.length===3&&Array.isArray(l.nodes)&&Array.isArray(l.notes)&&Array.isArray(l.points));

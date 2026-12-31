@@ -1,0 +1,42 @@
+/* 财富概览 */
+.wallet {padding-top:14px}
+.wealth-hero{position:relative;isolation:isolate;overflow:hidden;padding:16px 19px;color:#fff9e6;border-radius:20px;background:linear-gradient(123deg,#174744 8%,#366d63 82%,#3f7162);box-shadow:inset 0 0 0 1px #f7d7878c,0 3px 8px #16382e20;font-size:14px}
+.wealth-hero:after{content:'';position:absolute;z-index:-1;right:-14px;bottom:-26px;width:130px;height:130px;background:url(items.webp) no-repeat 33.3333% 0 / 400% 400%;opacity:.14;pointer-events:none}
+.wealth-hero p{font-size:15px;color:#f1ecd8;margin-bottom:2px;line-height:1.6}
+.worth-log{background:#ffffff16;color:#fff4cd;padding:6px 12px;border-radius:12px;min-height:34px}
+.worth-value{font:650 clamp(22px,7.2vw,34px)/1.35 var(--serif);font-variant-numeric:tabular-nums;margin-block:1px 6px;letter-spacing:.01em;overflow-wrap:anywhere}
+.worth-change{color:#ffedc9}.worth-line{width:100%;height:58px;display:block;margin:4px 0}
+.wallet-ctas{margin:12px 0 19px}
+.wallet-ctas button{min-height:44px;font-size:16px}
+.cash-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:16px;line-height:1.5;margin-bottom:8px}
+.cash-title strong{font-size:21px;line-height:1.25;color:#2e685a;overflow-wrap:anywhere}
+.sources{border:1px solid #d5c49fba;border-radius:18px;background:#fffdf6c9;text-align:center;min-width:0;padding:0 12px}
+.source-row{display:flex;align-items:center;gap:8px;justify-content:space-between;text-align:left;min-height:60px;padding:7px 0}
+.source-row+.source-row,.sources>.plain{border-top:1px solid #e0d8c3}
+.source-row>b{font-size:16px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:50%}
+.source-row>.plain,.source-row>.ghost{flex-shrink:0;min-height:36px;padding:6px 10px;font-size:14px;border-radius:14px;background:#e5efe6;color:#235845}
+.source-link{min-width:0;flex:1;display:block;justify-content:start;text-align:left;font-size:16px;overflow-wrap:anywhere}
+.source-link small{font-size:14px;color:#7c795f}
+.sources>.plain{display:flex;min-height:42px;width:100%;border-radius:0;color:#336457;font-size:15px}
+.holdings{margin-top:10px;background:#f3f4e6d6}
+.cash-foot{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin-top:6px}
+.read-ticket{margin:0 0 8px;padding-block:14px!important;border-style:dashed!important;font-size:16px!important;color:#2b675b}
+.wallet .pick{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wallet form .checkline{font-size:15px;min-height:44px}
+.wallet .field, .wallet .primary{font-size:16px}
+@media(max-width:480px){.wallet{padding:12px 13px 16px}.wallet-ctas{gap:9px}.wallet .source-row>.ghost,.wallet .source-row>.plain{padding:7px 9px}.wallet .wealth-hero{padding:13px 15px}.wallet .sources{padding-inline:10px}.source-row{gap:6px}.cash-title strong{font-size:19px}}
+
+#game:not(.at-gate) #wish{right:calc(var(--gutter) + 76px)}
+.friend-gate{position:absolute;z-index:2;top:clamp(19px,3.3vh,46px);right:var(--gutter);color:#fff5d8;gap:0;flex-direction:column;min-width:62px;padding:4px 10px 7px;border-radius:18px;border:1px solid #fee3a688;background:linear-gradient(125deg,#142f31dc,#16413ec9 62%,#174345bf);box-shadow:0 4px 13px #0c232e29;backdrop-filter:blur(9px);font-size:14px;line-height:1.3;text-shadow:0 1px 2px #172722}
+.friend-gate .art{width:41px}
+@media (orientation:portrait),(max-width:670px) and (min-height:530px){
+ .friend-gate{top:clamp(10px,1.7vh,20px);min-width:49px;font-size:12px;border-radius:13px;padding:0 7px 5px}
+ .friend-gate .art{width:30px}
+ #game:not(.at-gate) #wish{right:calc(var(--gutter) + 57px)}
+ #game .wish{max-width:100%}
+}
+@media (orientation:landscape) and (max-height:540px),(orientation:landscape) and (max-width:760px){
+ .friend-gate{top:9px;min-width:45px;padding:0 7px 4px;font-size:12px;border-radius:12px}
+ .friend-gate .art{width:26px}
+ #game:not(.at-gate) #wish{right:calc(var(--gutter) + 50px)}
+}

@@ -94,12 +94,12 @@ const themes=['#3c7160','#9e6229','#ad5450','#855b8c','#347480','#84634a','#a952
 const actives=()=>lines(D).filter(l=>l.steps[day()]);
 function areaCard(a){
  let ls=branches(a),n=a.icon,xp=S.areaXP(a),r=ls.filter(l=>due(D,l)).length;
- const chips=ls.slice(0,2).map(l=>btn('line:'+l.id,h(l.name),'chip')).join('');
+ const chips=a.tpl===1?btn('area:'+a.id,'总财富','chip')+btn('incomePick:'+a.id,'记收入','chip'):ls.slice(0,2).map(l=>btn('line:'+l.id,h(l.name),'chip')).join('');
  return `<article class="realm area${n}" style="--tone:${themes[n]}">
   <button class="whole" data-do="area:${a.id}" aria-label="打开${h(a.name)}"></button>
   ${art(n,'realm-art')}
   <div class="realm-text"><div class="realm-title"><strong>${h(a.name)}</strong>${r?`<small>${ic('bell',14)} ${r}</small>`:''}${xp?`<small class="xp-tag">${xp} EXP</small>`:''}</div>
-   <div class="chips">${chips||btn('addLine:'+a.id,'＋ 新分支','chip')}${ls.length>2?`<span>+${ls.length-2}</span>`:''}</div>
+   <div class="chips">${chips||btn('addLine:'+a.id,'＋ 新分支','chip')}${ls.length>2&&a.tpl!==1?`<span>+${ls.length-2}</span>`:''}</div>
    <div class="tiny">${ls.length} 条分支</div>
   </div><span class="enter">${ic('next',17)}</span></article>`;
 }
@@ -154,15 +154,26 @@ function lineRow(l){
  return btn('line:'+l.id,`<div><div class="row-head">${due(D,l)?ic('bell',16):''}<strong>${h(l.name)}</strong><small>${S.lineXP(l)} EXP</small></div><div class="row-mid">${h(near(l).text)}</div><small>${status(l)}</small></div>`+ic('next'),'list-card');
 }
 const screens={
- area(key){
+ courtyard(){
+  return ['好友串门','<div class="lead">'+art(9)+'<div><b>邀请朋友来坐坐</b>'+hint('一位好友，一座你们两人的小院。')+'</div></div>'+
+    hint('打开账号版，用各自的 ChatGPT 账号登录。点「串门」生成好友码，朋友申请后，你点同意就能互访。')+
+    hint('好友能看到昵称、猫名和装扮。财富、手账和目标由你自己保管。')+
+    '<a class="primary wide" target="_blank" rel="noopener noreferrer" href="https://rain-pavilion-garden-x7k9.l607.chatgpt.site/">打开雨亭账号版 '+ic('next',16)+'</a>'+
+    hint('这里的进度只保存在当前浏览器。想带过去，可以先导出备份，再到账号版的设置里导入。导入会替换账号里的进度。')+
+    btn('export','导出本机备份','ghost wide')+btn('close','继续在本机玩','plain wide')]
+ },
+ area(key){const a=areaBy(D,key);if(a&&!a.hidden)return a.tpl===1?Wallet.view(a):screens.treeArea(key)},
+ treeArea(key){
   const a=areaBy(D,key);if(!a||a.hidden)return;
   const ls=branches(a),xp=S.areaXP(a),actions=S.scored.filter(e=>a.lines.some(l=>l.id===e.line));
   return [a.name,`<div class="lead">${art(a.icon)}<div><b>${xp} 经验 · 推进 ${streak(actions)} 天</b>${hint('近期目标已完成 '+ls.filter(l=>done(D,near(l).id)).length+' / '+ls.length+' · '+ls.filter(l=>due(D,l)).length+' 条提醒')}</div>${mini('areaForm:'+key,'edit','编辑领域')}</div>
   <div class="rows">${ls.map(lineRow).join('')||hint('在这里放下你想慢慢做的事。')}</div>
   ${btn('addLine:'+key,ic('plus')+'添加分支','primary wide')}`]
  },
- line(key,tab='goals'){
+ line(key,tab){
   const l=lookup(D,key);if(!l||l.hidden||parent(D,key).hidden)return;
+  if(!tab&&parent(D,key).tpl===1&&Wallet.role(l)==='stock')return Wallet.stock(l);
+  tab=tab||'goals';
   const sections={goals:'目标',play:{track:'进度',light:'节点',diary:'手账'}[l.mode],curve:'状态曲线',log:'足迹'};
   return [l.name,`<div class="row-head trail"><span>${h(parent(D,key).name)} · ${S.lineXP(l)} 经验 · 推进 ${streak(S.scored.filter(e=>e.line===key))} 天</span>${mini('lineForm:'+key,'edit','编辑分支')}</div>
     <div class="tabs">${Object.keys(sections).map(k=>btn('tab:'+k,sections[k],tab===k?'on':'')).join('')}</div>
@@ -362,7 +373,7 @@ Object.assign(screens,{
  settings(){
   return ['我的雨亭',form('profile',`<div class="columns">${field('你的称呼','name',D.name,'可留空','maxlength="16"')}${field('小猫的名字','cat',D.cat,'小雨','required maxlength="12"')}</div>${submit('保存名字')}`)+
    `<div class="two">${btn('templates',ic('grid')+'挑选模板','ghost')}${btn('reclaim','已移除的内容','ghost')}${btn('pause',ic(paused?'play':'pause')+(paused?'播放动画':'暂停动画'),'ghost')}<a class="ghost" href="notes.html" target="_blank" rel="noopener">${ic('book')}品牌笔记</a></div>
-   <h3>我的存档</h3>${hint('文字和照片只保存在这个浏览器，没有云同步。共用这个浏览器的人也能看到。清理网站数据或换设备前，请先备份。')}
+   <h3>我的存档</h3>${btn('courtyard','账号版与好友串门','ghost wide')}${hint('文字和照片只保存在这个浏览器，没有云同步。共用这个浏览器的人也能看到。清理网站数据或换设备前，请先备份。')}
    ${safeMode?hint('当前为临时预览，未覆盖原存档。请检查存储权限或下载原文件。'):''}
    <div class="two">${btn('export','导出备份','ghost')}<label class="file ghost">导入备份<input type="file" id="backup" accept=".json,application/json"></label></div>
    ${earlier()?btn('old','查看和下载旧版记录','ghost wide'):''}`]
@@ -455,6 +466,7 @@ async function compress(file){
 async function submitForm(el){
  const fd=new FormData(el),[,key,opt]=at(),what=el.dataset.form;
  const val=(k,required=false)=>clean(fd,k,required);
+ if(Wallet.submit(what,fd))return;
  let image='',newKey='',str='已保存',where='back',from='';
  if(what==='note'){
   let pic=fd.get('photo');if(pic?.size)image=await compress(pic);
@@ -485,6 +497,7 @@ async function submitForm(el){
    case 'create':{
      const [t,i]=opt.split('-'),src=opt==='blank'?null:GARDEN[t][1][i];
      l=newLine('',src);l.name=val('name',true);setMode(l,fd);a.lines.push(l);
+     if(a.tpl===1&&src&&t==='1')l.wallet=Wallet.role({tpl:opt});
      for(let j=0;j<3;j++)l.goals[j].text=val('goal'+j,true);
      l.hint=val('hint');newKey=l.id;where='created';break
    }
@@ -564,5 +577,6 @@ movie.addEventListener('error',()=>{if(movie.getAttribute('src').includes('nap')
 window.addEventListener('resize',sizeWorld);
 new ResizeObserver(sizeWorld).observe($('#vista'));
 setInterval(midnight,30000);
+Wallet.install();
 readData();home();startMovie();
 
