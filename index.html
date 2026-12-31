@@ -1,69 +1,35 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>雨亭 · 我的人生小屋 — 人生经营 Dashboard</title>
-<meta name="description" content="雨亭人生经营小屋：框架是统一的，里面装的是你自己的人生。学业、财富、人际、日常，一格一格慢慢经营，攒下属于自己的人生经验值。数据只存在你自己的浏览器里。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/dashboard.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d211c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f6f4ee' font-family='serif'%3E%E4%BA%AD%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#153f41">
+<meta name="description" content="雨亭 Rain Pavilion，在临水的小亭里养一只猫，慢慢经营自己的生活。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>雨亭 Rain Pavilion · 我的小院</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232b6057'/%3E%3Ctext x='32' y='48' text-anchor='middle' fill='%23ffe5a3' font-size='46'%3E%E9%9B%A8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/garden.css">
+<script defer src="assets/garden-data.js"></script>
+<script defer src="assets/garden-core.js"></script>
+<script defer src="assets/garden.js"></script>
 </head>
 <body>
-
-<!-- ============ 游戏主界面：一屏装完，页面不滚动 ============ -->
-<div class="game">
-
-  <!-- 顶部状态栏 -->
-  <header class="statusbar">
-    <div class="sb-brand">
-      <span class="sb-brand-zh" lang="zh">雨亭</span>
-      <span class="sb-brand-en">Rain Pavilion</span>
-    </div>
-    <div class="sb-level" id="statusLevel"></div>
-    <div class="sb-xp">
-      <div class="sb-xp-line">
-        <span id="statusXpText"></span>
-        <span class="sb-next" id="statusNext"></span>
-      </div>
-      <div class="xp-bar"><div class="xp-bar-fill" id="statusXpFill"></div></div>
-    </div>
-    <nav class="sb-actions" aria-label="小屋功能">
-      <button type="button" class="sb-btn" data-action="open-weekly">本周小结</button>
-      <button type="button" class="sb-btn" data-action="open-cottage">小屋</button>
-      <a class="sb-btn sb-link" href="notes.html">品牌笔记</a>
-    </nav>
-  </header>
-
-  <!-- 今日小目标：主画面上一行，直接勾选 -->
-  <section class="daily-row" id="dailyRow" aria-label="今日小目标"></section>
-
-  <!-- 主区域：左场景 / 右格子（手机竖屏时上下排） -->
-  <main class="game-main">
-    <section class="scene" id="sceneBox" aria-label="雨亭小景"></section>
-    <section class="grid-area" aria-label="我的人生板块">
-      <div class="grid-head">
-        <h2>我的人生板块</h2>
-        <button type="button" class="btn btn-small btn-primary" data-action="new-board">＋ 新建板块</button>
-      </div>
-      <div class="tiles" id="tilesGrid"></div>
-    </section>
-  </main>
-
-</div>
-
-<!-- ============ 弹层：板块详情 / 新建编辑 / 小屋 / 本周小结 ============ -->
-<div class="overlay" id="overlay" hidden>
-  <div class="sheet" role="dialog" aria-modal="true">
-    <button type="button" class="sheet-close" data-action="close-panel" aria-label="关闭">×</button>
-    <div class="sheet-body" id="sheetBody"></div>
-  </div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="assets/dashboard.js"></script>
+<main id="game">
+ <header id="top" class="top"></header>
+ <section class="vista" id="vista" aria-label="雨亭庭院">
+   <div class="world" id="world">
+    <video muted autoplay playsinline loop disablepictureinpicture preload="auto" id="scene" poster="assets/scene-poster.png" src="assets/scene-loop.mp4" aria-label="灯下的小猫，亭外的雨与涟漪"></video>
+    <div id="scenery"></div>
+    <button type="button" class="pet" data-do="pet" aria-label="摸摸小猫"></button><div id="hello"></div>
+   </div>
+   <div id="wish"></div>
+   <button type="button" id="replay" data-do="play" hidden>播放小院动画</button>
+ </section>
+ <section id="areas" class="areas" aria-label="人生领域"></section>
+ <nav id="dock" class="dock" aria-label="家园功能"></nav>
+</main>
+<dialog id="panel" aria-labelledby="panel-title"><div id="inside"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>请在浏览器中启用 JavaScript，和小猫一起经营雨亭。</noscript>
 </body>
 </html>
